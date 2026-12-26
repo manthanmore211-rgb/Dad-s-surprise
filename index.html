@@ -1,175 +1,95 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Papa ❤️</title>
-
+<title>For the World's Best Dad ❤️</title>
 <style>
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: linear-gradient(135deg, #100e35, #632878);
-    color: white;
-    font-family: Georgia, serif;
-    text-align: center;
-    overflow-x: hidden;
-}
-
-.container {
-    padding: 70px 20px;
-}
-
-h1 {
-    color: gold;
-    font-size: 38px;
-    text-shadow: 0 0 15px orange;
-}
-
-p {
-    font-size: 20px;
-    line-height: 1.7;
-}
-
-button {
-    padding: 18px 28px;
-    background: linear-gradient(45deg, gold, orange);
-    color: #321344;
-    font-size: 20px;
-    font-weight: bold;
-    border: none;
-    border-radius: 40px;
-    box-shadow: 0 0 25px gold;
-    cursor: pointer;
-}
-
-button:hover {
-    transform: scale(1.08);
-}
-
-#surprise {
-    display: none;
-}
-
-#cake {
-    font-size: 100px;
-    animation: bounce 1s infinite alternate;
-}
-
-@keyframes bounce {
-    from { transform: translateY(0); }
-    to { transform: translateY(-15px); }
-}
-
-.balloon {
-    position: fixed;
-    bottom: -100px;
-    font-size: 45px;
-    animation: fly 6s linear forwards;
-    pointer-events: none;
-}
-
-@keyframes fly {
-    to { transform: translateY(-120vh) rotate(20deg); }
-}
-
-.heart {
-    font-size: 40px;
-    animation: beat 1s infinite alternate;
-}
-
-@keyframes beat {
-    to { transform: scale(1.3); }
-}
-
+:root{--gold:#f5d27a;--cream:#fff5dc;--navy:#071326;--blue:#102746}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at top,#18365b 0%,#08152a 48%,#030812 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+section{min-height:100vh;padding:80px 22px;display:flex;align-items:center;justify-content:center;text-align:center}
+.wrap{max-width:950px;margin:auto}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;color:var(--gold);font:12px Arial,sans-serif}
+h1{font-size:clamp(42px,8vw,88px);line-height:1.05;margin:20px 0;color:#fff4d5;text-shadow:0 0 35px #e6b85c55}
+h2{font-size:clamp(30px,5vw,52px);color:var(--gold);margin:18px 0}
+p{font-size:clamp(17px,2.5vw,22px);line-height:1.8;color:#e8e1d3}
+.gold{color:var(--gold)}.btn{border:1px solid var(--gold);border-radius:40px;padding:15px 28px;background:linear-gradient(135deg,#f3d17b,#b88634);color:#091326;font:bold 15px Arial,sans-serif;cursor:pointer;box-shadow:0 0 25px #d7a74b33;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 35px #e9c46a77}
+.gift{font-size:100px;display:block;animation:bob 2s infinite;filter:drop-shadow(0 0 20px #e8bd5b66)}
+@keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}
+.hidden{display:none}.reveal{animation:reveal 1.2s ease both}@keyframes reveal{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin:35px 0}
+.photo{border:1px solid #e8c46a66;padding:10px;border-radius:18px;background:#ffffff0a;box-shadow:0 15px 45px #0005;overflow:hidden}
+.photo img{width:100%;height:360px;object-fit:cover;border-radius:12px;transition:transform .5s}
+.photo:hover img{transform:scale(1.04)}.caption{font:13px Arial,sans-serif;color:var(--gold);letter-spacing:1px;padding:14px 4px 5px}
+.message{border:1px solid #d9b45b55;background:#ffffff08;border-radius:22px;padding:30px;max-width:760px;margin:30px auto}
+.cake{font-size:95px;animation:bob 2.5s infinite}
+footer{padding:30px;text-align:center;color:#c8b991;font:12px Arial,sans-serif;letter-spacing:2px}
+.music{position:fixed;right:18px;top:18px;z-index:5}
+.spark{color:var(--gold);font-size:22px}
+@media(max-width:600px){section{padding:65px 18px}.photo img{height:300px}.message{padding:22px}}
 </style>
 </head>
-
 <body>
-
-<div class="container" id="start">
-
-    <div class="heart">💌</div>
-
-    <h1>A Special Surprise For Papa</h1>
-
-    <p>
-        Someone very special is celebrating today!<br>
-        Are you ready for your surprise? ❤️
-    </p>
-
-    <br>
-
-    <button onclick="openSurprise()">
-        🎁 OPEN YOUR SURPRISE 🎁
-    </button>
-
+<canvas id="stars"></canvas>
+<button class="btn music" id="musicBtn" onclick="toggleMusic()">♫ Music: Off</button>
+<main>
+<section id="home">
+<div class="wrap">
+<div class="eyebrow">A little surprise, made with all my love</div>
+<span class="gift">🎁</span>
+<h1>For the World's<br><span class="gold">Best Dad</span></h1>
+<p>Dad… there's something special waiting for you.<br>Tap below and let the magic begin. ❤️</p>
+<button class="btn" onclick="openSurprise()">Open Your Surprise ✨</button>
+<div id="intro" class="hidden reveal">
+<h2>Happy Birthday, Papa! 🎂</h2>
+<p>Today is all about the amazing person who makes my world brighter.</p>
+<button class="btn" onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">Our little memories ↓</button>
 </div>
-
-<div class="container" id="surprise">
-
-    <h1>🎉 HAPPY BIRTHDAY PAPA! 🎉</h1>
-
-    <div id="cake">🎂</div>
-
-    <h2 style="color:pink;">
-        My Superhero, My Forever Hero ❤️
-    </h2>
-
-    <p>
-        You are my biggest strength,<br>
-        my biggest support,<br>
-        and my most precious blessing.
-        <br><br>
-
-        Thank you for everything you do for me.<br>
-        Thank you for always being there.<br><br>
-
-        I pray that God blesses you with<br>
-        good health, happiness and a long life.
-        <br><br>
-
-        No matter how old I grow,<br>
-        I will always be your little girl. ❤️
-        <br><br>
-
-        <b>I LOVE YOU SO MUCH, PAPA!</b>
-    </p>
-
-    <h1>🎈 🎊 🎈 🎊 🎈</h1>
-
-    <p>Made with endless love by your daughter ❤️</p>
-
 </div>
-
+</section>
+<section id="memories">
+<div class="wrap">
+<div class="eyebrow">My favourite memories</div>
+<h2>Every picture holds a little piece of my heart ❤️</h2>
+<div class="photo-grid">
+<div class="photo"><img src="assets/dad-and-me-1.jpeg" alt="A lovely memory with Dad"><div class="caption">One of my favourite moments with you</div></div>
+<div class="photo"><img src="assets/dad-and-me-2.webp" alt="Dad and me together"><div class="caption">Smiles that mean the world to me</div></div>
+<div class="photo"><img src="assets/dad-solo.webp" alt="Dad standing by the car"><div class="caption">My hero, always and forever</div></div>
+</div>
+<button class="btn" onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">A letter for you 💌</button>
+</div>
+</section>
+<section id="letter">
+<div class="wrap">
+<div class="eyebrow">From your daughter, with love</div>
+<h2>Dear Papa…</h2>
+<div class="message">
+<p>Thank you for always being my strength, my support, and my safe place.</p>
+<p>There are so many things I may not say every day, but I hope you always know how much I love you and how grateful I am to have you in my life.</p>
+<p>May your days be filled with good health, happiness, peace, laughter, and all the love you deserve.</p>
+<p class="gold">You are not just my dad. You are my forever hero. ❤️</p>
+<p>Happy Birthday, Papa! I love you more than words can ever say. 🥹</p>
+</div>
+<div class="cake">🎂</div>
+<button class="btn" onclick="celebrate()">Make a wish, Dad! 🎆</button>
+<p id="wish" class="hidden reveal gold">✨ May every wish of yours come true. I LOVE YOU, DAD! ✨</p>
+</div>
+</section>
+</main>
+<footer>MADE WITH ALL MY LOVE ❤️ · HAPPY BIRTHDAY PAPA</footer>
 <script>
-
-function openSurprise() {
-
-    document.getElementById("start").style.display = "none";
-
-    document.getElementById("surprise").style.display = "block";
-
-    for (let i = 0; i < 50; i++) {
-
-        let balloon = document.createElement("div");
-
-        balloon.className = "balloon";
-
-        balloon.innerHTML =
-        ["🎈","💖","🎉","🎊","❤️"][Math.floor(Math.random()*5)];
-
-        balloon.style.left = Math.random() * 100 + "vw";
-
-        balloon.style.animationDuration =
-        (3 + Math.random() * 5) + "s";
-
-        document.body.appendChild(balloon);
-    }
-
-}
-
+function openSurprise(){document.getElementById('intro').classList.remove('hidden');document.getElementById('intro').scrollIntoView({behavior:'smooth',block:'center'});burst();}
+function celebrate(){document.getElementById('wish').classList.remove('hidden');burst(180);}
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let dots=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;dots=Array.from({length:100},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.7,a:Math.random(),s:Math.random()*.3+.08}));}
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);dots.forEach(d=>{d.y-=d.s;if(d.y<0)d.y=canvas.height;ctx.fillStyle=`rgba(245,210,122,${d.a})`;ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);ctx.fill();});requestAnimationFrame(draw)}resize();draw();addEventListener('resize',resize);
+let particles=[];function burst(n=90){for(let i=0;i<n;i++)particles.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*9,vy:(Math.random()-.7)*9,life:100,color:['#f5d27a','#fff4d5','#f08dba','#8bd8ff'][Math.floor(Math.random()*4)]});}
+function fireworks(){ctx.save();particles.forEach(p=>{ctx.fillStyle=p.color;ctx.globalAlpha=p.life/100;ctx.fillRect(p.x,p.y,4,4);p.x+=p.vx;p.y+=p.vy;p.vy+=.08;p.life--;});ctx.restore();particles=particles.filter(p=>p.life>0);requestAnimationFrame(fireworks)}fireworks();
+let audioCtx,osc,playing=false;function toggleMusic(){const b=document.getElementById('musicBtn');if(!playing){audioCtx=new(window.AudioContext||window.webkitAudioContext)();osc=audioCtx.createOscillator();let gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=523.25;gain.gain.value=.025;osc.connect(gain);gain.connect(audioCtx.destination);osc.start();playing=true;b.textContent='♫ Music: On';}else{osc.stop();audioCtx.close();playing=false;b.textContent='♫ Music: Off';}}
 </script>
-
 </body>
 </html>
